@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dilar - Roupas e Tecnologia</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <!-- Header-->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="./image/logo.jpg" alt="Logo" class="logo">
+                <span class="brand-name">Dilar</span>
+            </div>
+
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Início</a>
+                <a href="#produtcs" class="nav-link">Produtos</a>
+                <a href="#about" class="nav-link">Sobre</a>
+                <a href="#contact" class="nav-link">Contatos</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="search-btn" onclick="toggleSearch()">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="cart-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="menu-toggle" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!--Search Bar-->
+        <div class="search-container" id="searchContainer">
+            <div class="container">
+                <input type="text"  class="search-input" id="seachInput" placeholder="Buscar produtos...">
+                <button class="search-close" onclick="toggleSearch()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">Estilo e Tecnologia <br>em um só lugar</h1>
+            <p class="hero-subtitle">Descubra nossa coleção exclusiva de roupas modernas e <br>os melhores produtos tecnológicos</p>
+            <button class="cta-button" onclick="scrollToProducts()">
+                Explorar Produtos
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+        <div class="hero-image">
+
+            <div class="floating-card">
+                <i class="fas fa-mobile-alt"></i>
+                <span>Smartphones</span>
+            </div>
+
+            <div class="floating-card">
+                <i class="fa-solid fa-charging-station"></i>
+                <span>Carregadores</span>
+            </div>
+
+            <div class="floating-card">
+                <i class="fas fa-headphones"></i>
+                <span>Fones</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Categorias</h2>
+            <div class="categories-grid"> 
+
+                <div class="category-card" onclick="filterProducts('roupas')">
+                <i class="fa-solid fa-charging-station"></i>
+                    <h3>Carregadores</h3>
+                    <p>Ultima geração e os melhores carregadores</p>
+                </div>
+
+                <div class="category-card" onclick="filterProducts('smartphones')">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Smartphones</h3>
+                    <p>Última geração em tecnoligia</p>
+                </div>
+
+                <div class="category-card" onclick="filterProducts('acessorios')">
+                    <i class="fas fa-headphones"></i>
+                    <h3>Acessórios</h3>
+                    <p>Complemente seu estilo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="products">
+        <div class="container">
+            <div class="products-header">
+                <h2 class="section-title">Nossos Produtos</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterProducts('todos')">Todos</button>
+                    <button class="filter-btn" onclick="filterProducts('roupas')">Carregadores</button>
+                    <button class="filter-btn" onclick="filterProducts('smartphones')">Smartphones</button>
+                    <button class="filter-btn" onclick="filterProducts('acessorios')">Fones de ouvido</button>
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">Sobre a Dilar</h2>
+                    <p>Somos uma loja especializada em unir o melhor da moda com a mais avançada tecnologia. Nossa missão é oferecer produtos de qualidade que complementem seu estilo de vida moderno.</p>
+                    <div class="features">
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="stats-card">
+                    <div class="feature">
+                            <i class="fas fa-shipping-fast"></i>
+                            <div>
+                                <h4>Entrega Rápida</h4>
+                                <p>Receba seus produtos em casa rapidamente</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-card">
+                    <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h4>Garantia de Qualidade</h4>
+                                <p>Produtos originais com garantia</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-card">
+                        <div class="feature feature-3">
+                            <i class="fas fa-headset"></i>
+                            <div>
+                                <h4>Suporte 24/7</h4>
+                                <p>Atendimento sempre disponível</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h4>WhatsApp</h4>
+                            <p>(32) 98496 - 5334</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>dilarsite@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Endereço</h4>
+                            <p>Rua Coronel Antônio Pedro, 41, Centro, Rio Pomba MG
+</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form onsubmit="sendMessage(event)">
+                        <input type="text" placeholder="Seu Nome" required>
+                        <input type="email" placeholder="Seu Email" required>
+                        <textarea placeholder="Sua mensagem" required></textarea>
+                        <button type="submit">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="./image/logo.jpg" alt="logo" class="footer-logo">
+                        <span class="brand-name">Dilar</span>
+                    </div>
+                    <p>Estilo e Tecnologia em perfeita harmonia</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#products">Produtos</a></li>
+                        <li><a href="#about">Sobre</a></li>
+                        <li><a href="#contact">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categorias</h4>
+                    <ul>
+                        <li><a href="#" onclick="filterProducts('roupas')">Roupas</a></li>
+                        <li><a href="#" onclick="filterProducts('smartphones')">Smartphones</a></li>
+                        <li><a href="#" onclick="filterProducts('acessorios')">Acessórios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p><i class="fab fa-whatsapp"></i> (32) 98496 - 5334</p>
+                    <p><i class="fas fa-envelope"></i>dilarsite@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Rua Coronel Antônio Pedro, 41, Centro, Rio Pomba MG
+</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Dilar. Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <!--cart sidebar-->
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Carrinho de Compras</h3>
+            <button class="cart-close" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: R$ <span id="cartTotal">0,00</span></strong>
+            </div>
+            <button class="ckeckout-btn" onclick="checkout()">
+                <i class="fab fa-whatsapp"></i>
+                Finalizar no WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <div class="product-modal" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeProductModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body" id="modalBody">
+
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="modalOverlay" onclick="closeProductModal()"></div>
+    <script src="./js/script.js"></script>
+</body>
+</html>
